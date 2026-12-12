@@ -9,6 +9,7 @@ import { ScrollProgress } from "@/components/ScrollProgress"
 import { ThemeProvider } from "@/components/ThemeProvider"
 import { SITE_CONFIG } from "@/config/site"
 import { getSiteUrl } from "@/lib/site-url"
+import { Analytics } from '@vercel/analytics/next';
 import "./globals.css"
 
 const siteUrl = getSiteUrl()
@@ -141,6 +142,7 @@ export default function RootLayout({
             </div>
           </MotionProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )
