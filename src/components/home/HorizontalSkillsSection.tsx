@@ -4,7 +4,8 @@ import { useEffect, useRef, type CSSProperties } from "react"
 import Link from "next/link"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { ArrowRight } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
+import { ArrowRight, ChevronLeft, ChevronRight, MoveHorizontal } from "lucide-react"
 import { DEFAULT_SKILL_THEME, SKILL_THEMES } from "@/config/skill-themes"
 import { SectionHeader } from "@/components/SectionHeader"
 import { useTheme } from "@/components/ThemeProvider"
@@ -101,10 +102,21 @@ const HORIZONTAL_SKILL_CATEGORIES: SkillCategoryGroup[] = [
 
 export function HorizontalSkillsSection() {
   const { isDark } = useTheme()
+  const shouldReduceMotion = useReducedMotion()
 
   const sectionRef = useRef<HTMLElement | null>(null)
   const viewportRef = useRef<HTMLDivElement | null>(null)
   const trackRef = useRef<HTMLDivElement | null>(null)
+
+  const scrollByCard = (direction: "prev" | "next") => {
+    const viewport = viewportRef.current
+    if (!viewport) return
+    const distance = direction === "next" ? 340 : -340
+    viewport.scrollBy({
+      left: distance,
+      behavior: shouldReduceMotion ? "auto" : "smooth",
+    })
+  }
 
   useEffect(() => {
     const section = sectionRef.current
@@ -254,6 +266,57 @@ export function HorizontalSkillsSection() {
               </div>
             </article>
           ))}
+        </div>
+      </div>
+
+      {/* Subtle Horizontal Scroll Cue (Mobile + Desktop) */}
+      <div className="mx-auto mt-6 w-full max-w-6xl px-4 sm:px-8">
+        {/* Mobile: Swipe cue + tappable Prev/Next buttons */}
+        <div className="flex items-center justify-between md:hidden">
+          <div className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#777777] uppercase dark:text-[#A1A1AA]">
+            <MoveHorizontal className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true" />
+            <span>Swipe sideways</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollByCard("prev")}
+              aria-label="Scroll skills left"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAEAEA] bg-[#FFFFFF] text-[#111111] transition-colors active:scale-95 hover:border-[#2563EB]/40 hover:text-[#2563EB] dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5] dark:hover:border-[#60A5FA]/40"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCard("next")}
+              aria-label="Scroll skills right"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAEAEA] bg-[#FFFFFF] text-[#111111] transition-colors active:scale-95 hover:border-[#2563EB]/40 hover:text-[#2563EB] dark:border-[#262626] dark:bg-[#141414] dark:text-[#F5F5F5] dark:hover:border-[#60A5FA]/40"
+            >
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop: Minimal animated horizontal scroll sign */}
+        <div className="hidden items-center justify-between md:flex">
+          <span className="font-mono text-[11px] tracking-[0.16em] text-[#777777] uppercase dark:text-[#A1A1AA]">
+            0{HORIZONTAL_SKILL_CATEGORIES.length} CATEGORIES
+          </span>
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#EAEAEA] bg-[#FAFAFA] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.12em] text-[#555555] uppercase dark:border-[#262626] dark:bg-[#141414] dark:text-[#A1A1AA]">
+            <span>Scroll to explore sideways</span>
+            <motion.span
+              aria-hidden="true"
+              animate={shouldReduceMotion ? undefined : { x: [0, 4, 0] }}
+              transition={
+                shouldReduceMotion
+                  ? undefined
+                  : { duration: 1.5, repeat: Infinity, ease: "easeInOut" }
+              }
+              className="inline-flex text-[#2563EB] dark:text-[#60A5FA]"
+            >
+              <ArrowRight className="h-3.5 w-3.5" />
+            </motion.span>
+          </div>
         </div>
       </div>
     </section>
