@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { motion, useReducedMotion } from "motion/react"
 import { SITE_CONFIG } from "@/config/site"
+import WarpText from "@/components/WarpText"
 import { trySmoothScrollOnHome } from "@/lib/home-navigation"
 
 export function Footer() {
@@ -54,10 +55,11 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Center Massive Editorial Wordmark */}
-        <div className="my-10 overflow-hidden sm:my-14">
+        {/* Center Massive Editorial Wordmark (WarpText WebGL) */}
+        <div className="my-4 overflow-hidden sm:my-6">
           <Link
             href="/"
+            aria-label="Piyush Chandra — Back to top"
             onClick={(event) =>
               trySmoothScrollOnHome(
                 pathname,
@@ -66,10 +68,29 @@ export function Footer() {
                 event
               )
             }
-            className="block w-full text-center font-bold tracking-[-0.045em] text-[#F4F3EF] leading-[0.92] transition-opacity duration-300 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA]"
-            style={{ fontSize: "clamp(2.55rem, 11.2vw, 9.1rem)" }}
+            className="block w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA]"
           >
-            {SITE_CONFIG.displayName.toLowerCase()}
+            <WarpText
+              text={SITE_CONFIG.displayName.toLowerCase()}
+              color="#F4F3EF"
+              warpStrength={0.08}
+              warpScale={1.7}
+              speed={0.55}
+              lens="bulge"
+              pointerInfluence={0.42}
+              pointerStrength={0.54}
+              refraction={0.018}
+              chromatic={0.35}
+              idleDrift={0.2}
+              ripple
+              clickRipple
+              intro
+              fontSize="clamp(2.8rem, 11.5vw, 9.2rem)"
+              fontWeight={800}
+              letterSpacing="-0.05em"
+              lineHeight={0.92}
+              className="!min-h-[140px] h-[140px] sm:!min-h-[210px] sm:h-[210px] lg:!min-h-[240px] lg:h-[240px]"
+            />
           </Link>
         </div>
 
