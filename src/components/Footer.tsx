@@ -4,18 +4,20 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { motion, useReducedMotion } from "motion/react"
 import { SITE_CONFIG } from "@/config/site"
+import { useTheme } from "@/components/ThemeProvider"
 import WarpText from "@/components/WarpText"
 import { trySmoothScrollOnHome } from "@/lib/home-navigation"
 
 export function Footer() {
   const pathname = usePathname()
   const shouldReduceMotion = useReducedMotion()
+  const { isDark } = useTheme()
 
   const githubItem = SITE_CONFIG.social.find((item) => item.id === "github")
   const linkedinItem = SITE_CONFIG.social.find((item) => item.id === "linkedin")
 
   return (
-    <footer className="relative z-30 border-t border-[#262626] bg-[#141413] text-[#F4F3EF] print:hidden">
+    <footer className="relative z-30 border-t border-[#262626] bg-[#141413] text-[#F4F3EF] transition-colors duration-300 dark:border-[#E5E4DF] dark:bg-[#F4F3EF] dark:text-[#141413] print:hidden">
       <motion.div
         initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -24,11 +26,11 @@ export function Footer() {
         className="mx-auto max-w-6xl px-6 pt-12 pb-10 sm:px-8 sm:pt-16 sm:pb-12"
       >
         {/* Top Monospace Metadata Row */}
-        <div className="grid grid-cols-1 gap-6 font-mono text-xs leading-relaxed text-[#E5E4DF]/90 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 font-mono text-xs leading-relaxed text-[#E5E4DF]/90 dark:text-[#141413]/90 sm:grid-cols-3">
           <div>
             <p>{SITE_CONFIG.title}</p>
-            <p className="text-[#A1A1AA]">Clean Code, Modern UI,</p>
-            <p className="text-[#A1A1AA]">Web &amp; AI Solutions</p>
+            <p className="text-[#A1A1AA] dark:text-[#525252]">Clean Code, Modern UI,</p>
+            <p className="text-[#A1A1AA] dark:text-[#525252]">Web &amp; AI Solutions</p>
           </div>
 
           <div className="sm:justify-self-center">
@@ -43,7 +45,7 @@ export function Footer() {
                   event
                 )
               }
-              className="mt-0.5 inline-block text-[#F4F3EF] underline decoration-[#F4F3EF]/45 underline-offset-4 transition-colors hover:text-[#60A5FA] hover:decoration-[#60A5FA]"
+              className="mt-0.5 inline-block text-[#F4F3EF] underline decoration-[#F4F3EF]/45 underline-offset-4 transition-colors hover:text-[#60A5FA] hover:decoration-[#60A5FA] dark:text-[#141413] dark:decoration-[#141413]/45 dark:hover:text-[#2563EB] dark:hover:decoration-[#2563EB]"
             >
               View Work
             </Link>
@@ -51,7 +53,7 @@ export function Footer() {
 
           <div className="sm:text-right">
             <p>{SITE_CONFIG.contact.location}</p>
-            <p className="text-[#A1A1AA]">2026</p>
+            <p className="text-[#A1A1AA] dark:text-[#525252]">2026</p>
           </div>
         </div>
 
@@ -68,11 +70,11 @@ export function Footer() {
                 event
               )
             }
-            className="block w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA]"
+            className="block w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA] dark:focus-visible:outline-[#2563EB]"
           >
             <WarpText
               text={SITE_CONFIG.displayName.toLowerCase()}
-              color="#F4F3EF"
+              color={isDark ? "#141413" : "#F4F3EF"}
               warpStrength={0.08}
               warpScale={1.7}
               speed={0.55}
@@ -107,7 +109,7 @@ export function Footer() {
                   event
                 )
               }
-              className="inline-block text-[#E5E4DF] underline decoration-[#E5E4DF]/45 underline-offset-4 transition-colors hover:text-[#60A5FA] hover:decoration-[#60A5FA]"
+              className="inline-block text-[#E5E4DF] underline decoration-[#E5E4DF]/45 underline-offset-4 transition-colors hover:text-[#60A5FA] hover:decoration-[#60A5FA] dark:text-[#141413] dark:decoration-[#141413]/45 dark:hover:text-[#2563EB] dark:hover:decoration-[#2563EB]"
             >
               Contact
             </Link>
@@ -116,7 +118,7 @@ export function Footer() {
           <div className="sm:justify-self-center">
             <a
               href={SITE_CONFIG.contact.emailHref}
-              className="inline-block break-all text-[#E5E4DF] underline decoration-[#E5E4DF]/45 underline-offset-4 transition-colors hover:text-[#60A5FA] hover:decoration-[#60A5FA] sm:break-normal"
+              className="inline-block break-all text-[#E5E4DF] underline decoration-[#E5E4DF]/45 underline-offset-4 transition-colors hover:text-[#60A5FA] hover:decoration-[#60A5FA] dark:text-[#141413] dark:decoration-[#141413]/45 dark:hover:text-[#2563EB] dark:hover:decoration-[#2563EB] sm:break-normal"
             >
               {SITE_CONFIG.contact.email}
             </a>
@@ -126,7 +128,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright & Social Row */}
-        <div className="mt-5 flex flex-col gap-3 font-mono text-xs text-[#A1A1AA] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-5 flex flex-col gap-3 font-mono text-xs text-[#A1A1AA] dark:text-[#525252] sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>© 2026 {SITE_CONFIG.displayName}</span>
             <span aria-hidden="true">|</span>
@@ -135,7 +137,7 @@ export function Footer() {
                 href={githubItem.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#E5E4DF] underline decoration-[#E5E4DF]/40 underline-offset-4 transition-colors hover:text-[#60A5FA] hover:decoration-[#60A5FA]"
+                className="text-[#E5E4DF] underline decoration-[#E5E4DF]/40 underline-offset-4 transition-colors hover:text-[#60A5FA] hover:decoration-[#60A5FA] dark:text-[#141413] dark:decoration-[#141413]/40 dark:hover:text-[#2563EB] dark:hover:decoration-[#2563EB]"
               >
                 GitHub
               </a>
@@ -148,7 +150,7 @@ export function Footer() {
                 href={linkedinItem.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#E5E4DF] underline decoration-[#E5E4DF]/40 underline-offset-4 transition-colors hover:text-[#60A5FA] hover:decoration-[#60A5FA]"
+                className="text-[#E5E4DF] underline decoration-[#E5E4DF]/40 underline-offset-4 transition-colors hover:text-[#60A5FA] hover:decoration-[#60A5FA] dark:text-[#141413] dark:decoration-[#141413]/40 dark:hover:text-[#2563EB] dark:hover:decoration-[#2563EB]"
               >
                 LinkedIn
               </a>
@@ -158,7 +160,7 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <Link
               href="/resume"
-              className="text-[#E5E4DF] underline decoration-[#E5E4DF]/40 underline-offset-4 transition-colors hover:text-[#60A5FA] hover:decoration-[#60A5FA]"
+              className="text-[#E5E4DF] underline decoration-[#E5E4DF]/40 underline-offset-4 transition-colors hover:text-[#60A5FA] hover:decoration-[#60A5FA] dark:text-[#141413] dark:decoration-[#141413]/40 dark:hover:text-[#2563EB] dark:hover:decoration-[#2563EB]"
             >
               Resume
             </Link>
