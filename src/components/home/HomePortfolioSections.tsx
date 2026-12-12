@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import dynamic from "next/dynamic"
 import Link from "next/link"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -36,6 +37,16 @@ gsap.registerPlugin(ScrollTrigger)
 import { ContactFormCard } from "@/components/contact/ContactFormCard"
 import { HorizontalSkillsSection } from "@/components/home/HorizontalSkillsSection"
 import { StickyProjectsSection } from "@/components/home/StickyProjectsSection"
+
+const Lanyard = dynamic(() => import("@/components/Lanyard"), {
+  ssr: false,
+  loading: () => (
+    <div
+      aria-hidden="true"
+      className="h-full w-full rounded-3xl border border-[#EAEAEA]/60 bg-[#F5F5F5]/40 dark:border-[#262626]/60 dark:bg-[#141414]/40"
+    />
+  ),
+})
 
 const SPRING_CARD = {
   type: "spring",
@@ -205,78 +216,104 @@ export function HomePortfolioSections() {
 
   return (
     <>
-      {/* 2. ABOUT ME (Centered Editorial Section Reveal + SplitText + FocusParagraph) */}
+      {/* 2. ABOUT ME (Two-Column Editorial Reveal + Interactive 3D Lanyard) */}
       <section
         id="about"
         aria-label="About Me"
-        className="scroll-mt-24 border-t border-[#EAEAEA] bg-[#FFFFFF] py-24 transition-colors duration-300 dark:border-[#262626] dark:bg-[#0A0A0A] sm:py-32 lg:py-36"
+        className="scroll-mt-24 border-t border-[#EAEAEA] bg-[#FFFFFF] py-20 transition-colors duration-300 dark:border-[#262626] dark:bg-[#0A0A0A] sm:py-24 lg:py-28"
       >
-        <div className="mx-auto max-w-6xl px-4 text-center sm:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="flex items-center justify-center gap-3 font-mono text-xs tracking-[0.2em] text-[#777777] uppercase dark:text-[#A1A1AA]"
-          >
-            <span className="text-[#2563EB] dark:text-[#60A5FA]">01</span>
-            <span aria-hidden="true" className="h-px w-6 bg-[#EAEAEA] dark:bg-[#262626]" />
-            <span>PERSONAL INTRODUCTION</span>
-          </motion.div>
+        <div className="mx-auto max-w-6xl px-4 sm:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Column: About Heading, Introduction & CTA */}
+            <div className="text-center lg:col-span-7 lg:text-left">
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                className="flex items-center justify-center gap-3 font-mono text-xs tracking-[0.2em] text-[#777777] uppercase dark:text-[#A1A1AA] lg:justify-start"
+              >
+                <span className="text-[#2563EB] dark:text-[#60A5FA]">01</span>
+                <span aria-hidden="true" className="h-px w-6 bg-[#EAEAEA] dark:bg-[#262626]" />
+                <span>PERSONAL INTRODUCTION</span>
+              </motion.div>
 
-          <div className="mt-4 flex justify-center">
-            <SplitText
-              tag="h2"
-              text="ABOUT ME"
-              className="w-full text-[clamp(3.75rem,14vw,11.5rem)] font-black leading-[0.94] tracking-[-0.045em] text-[#111111] dark:text-[#FFFFFF]"
-              effect="rise"
-              splitType="chars"
-              delay={45}
-              duration={1.1}
-              staggerFrom="center"
-              trigger="view"
-              hoverEffect="lift"
-              threshold={0.1}
-              rootMargin="-80px"
-              textAlign="center"
-            />
-          </div>
+              <div className="mt-4 flex justify-center lg:justify-start">
+                <SplitText
+                  tag="h2"
+                  text="ABOUT ME"
+                  className="w-full text-[clamp(3.25rem,11vw,6.85rem)] font-black leading-[0.94] tracking-[-0.045em] text-[#111111] dark:text-[#FFFFFF]"
+                  effect="rise"
+                  splitType="chars"
+                  delay={45}
+                  duration={1.1}
+                  staggerFrom="center"
+                  trigger="view"
+                  hoverEffect="lift"
+                  threshold={0.1}
+                  rootMargin="-80px"
+                  textAlign="left"
+                />
+              </div>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ delay: shouldReduceMotion ? 0 : 0.14 }}
-          >
-            <FocusParagraph
-              sentences={[
-                "I'm Piyush Chandra, a curious and creative individual who enjoys exploring new ideas, learning, and turning imagination into meaningful experiences.",
-                "I believe in continuous growth and creating things that make a difference.",
-              ]}
-              className="mx-auto mt-8 max-w-3xl text-center text-[clamp(1.15rem,2.4vw,1.6rem)] font-normal leading-[1.7] tracking-[-0.015em] text-[#333333] dark:text-[#D4D4D8] sm:mt-10"
-            />
-          </motion.div>
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: shouldReduceMotion ? 0 : 0.14 }}
+              >
+                <FocusParagraph
+                  sentences={[
+                    "I'm Piyush Chandra, a curious and creative individual who enjoys exploring new ideas, learning, and turning imagination into meaningful experiences.",
+                    "I believe in continuous growth and creating things that make a difference.",
+                  ]}
+                  className="mx-auto mt-6 max-w-2xl text-center text-[clamp(1.08rem,2vw,1.42rem)] font-normal leading-[1.7] tracking-[-0.015em] text-[#333333] dark:text-[#D4D4D8] sm:mt-8 lg:mx-0 lg:text-left"
+                />
+              </motion.div>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ delay: shouldReduceMotion ? 0 : 0.24 }}
-            className="mt-10 flex justify-center sm:mt-12"
-          >
-            <Link
-              href="/about"
-              className="group inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#2563EB] transition-colors hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] dark:text-[#60A5FA] dark:hover:text-[#FFFFFF]"
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: shouldReduceMotion ? 0 : 0.24 }}
+                className="mt-8 flex justify-center sm:mt-10 lg:justify-start"
+              >
+                <Link
+                  href="/about"
+                  className="group inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#2563EB] transition-colors hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] dark:text-[#60A5FA] dark:hover:text-[#FFFFFF]"
+                >
+                  <span>Read Full Story</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </motion.div>
+            </div>
+
+            {/* Right Column: Interactive 3D Lanyard Badge */}
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ delay: shouldReduceMotion ? 0 : 0.18 }}
+              className="lg:col-span-5"
             >
-              <span>Read Full Story</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          </motion.div>
+              <div className="relative h-[440px] w-full sm:h-[520px] lg:h-[600px]">
+                <Lanyard
+                  frontImage="/card-front.png"
+                  backImage="/card-back.png"
+                  strapImage="/band.png"
+                />
+              </div>
+              <p className="mt-2 text-center font-mono text-[11px] tracking-wider text-[#777777] dark:text-[#A1A1AA]">
+                DRAG OR CLICK CARD TO FLIP
+              </p>
+            </motion.div>
+          </div>
         </div>
       </section>
 
