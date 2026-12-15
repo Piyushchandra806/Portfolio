@@ -62,6 +62,8 @@ const PILL_NAV_ITEMS: PillNavItem[] = SITE_CONFIG.navItems.map((item) => ({
 export function Navbar() {
   const pathname = usePathname()
   const [homeActiveHref, setHomeActiveHref] = useState("/")
+  const [brandActive, setBrandActive] = useState(false)
+  const [brandHovered, setBrandHovered] = useState(false)
   const activeHref = pathname === "/" ? homeActiveHref : resolveActiveHref(pathname)
   const [isScrolled, setIsScrolled] = useState(false)
   const { isDark, toggleTheme } = useTheme()
@@ -148,7 +150,15 @@ export function Navbar() {
         {/* Left: Brand Pill */}
         <Link
           href="/"
+          scroll
+          onMouseEnter={() => setBrandHovered(true)}
+          onMouseLeave={() => setBrandHovered(false)}
+          onFocus={() => setBrandHovered(true)}
+          onBlur={() => setBrandHovered(false)}
           onClick={(event) => {
+            setBrandActive(true)
+            window.setTimeout(() => setBrandActive(false), 350)
+
             if (
               pathname === "/" &&
               !event.metaKey &&
@@ -157,21 +167,22 @@ export function Navbar() {
               !event.altKey
             ) {
               event.preventDefault()
-              window.scrollTo({
-                top: 0,
-                behavior: shouldReduceMotion ? "auto" : "smooth",
-              })
+              window.scrollTo({ top: 0, behavior: "auto" })
               setHomeActiveHref("/")
             }
           }}
           aria-label={`${SITE_CONFIG.displayName} — Home`}
-          className={`group relative z-20 order-1 inline-flex h-[40px] shrink-0 items-center px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:h-[44px] sm:px-5 ${glassPillClass}`}
+          className={`group relative z-20 order-1 inline-flex h-[40px] shrink-0 items-center px-3 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:h-[44px] sm:px-5 ${glassPillClass} ${
+            brandActive || brandHovered
+              ? "!border-[#111111] !bg-[#111111] !text-white dark:!border-[#FFFFFF] dark:!bg-[#FFFFFF] dark:!text-[#111111]"
+              : "text-[#111111] active:!bg-[#111111] active:!text-white dark:text-[#F5F5F5] dark:active:!bg-[#FFFFFF] dark:active:!text-[#111111]"
+          }`}
         >
           <motion.span
             whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            whileTap={{ scale: 0.96 }}
             transition={NAV_SPRING}
-            className="text-[10.5px] font-semibold tracking-[0.1em] text-[#111111] transition-colors group-hover:text-[#2563EB] dark:text-[#F5F5F5] sm:text-[13px] sm:tracking-[0.14em]"
+            className="text-[10.5px] font-semibold tracking-[0.1em] transition-colors duration-300 sm:text-[13px] sm:tracking-[0.14em]"
           >
             {SITE_CONFIG.brandName}
           </motion.span>
@@ -181,7 +192,7 @@ export function Navbar() {
         <div className="order-4 flex min-w-0 items-center justify-end lg:order-2 lg:flex-1 lg:justify-center">
           <PillNav
             items={PILL_NAV_ITEMS}
-            activeHref={activeHref}
+            activeHref={brandHovered || brandActive ? "__brand__" : activeHref}
             onItemClick={handleNavItemClick}
             linkComponent={PortfolioNavLink}
             theme={isDark ? "dark" : "light"}
