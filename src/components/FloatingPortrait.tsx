@@ -144,7 +144,17 @@ export function FloatingPortrait() {
                 quality={95}
                 priority
                 sizes="(min-width: 1536px) 960px, (min-width: 1280px) 880px, (min-width: 1024px) 720px, 700px"
-                className="h-full w-full object-contain object-center"
+                className="block h-full w-full object-contain object-center dark:hidden"
+              />
+              <Image
+                src={SITE_CONFIG.images.desktopDark.src}
+                alt={SITE_CONFIG.images.desktopDark.alt}
+                width={SITE_CONFIG.images.desktopDark.width}
+                height={SITE_CONFIG.images.desktopDark.height}
+                quality={95}
+                priority
+                sizes="(min-width: 1536px) 960px, (min-width: 1280px) 880px, (min-width: 1024px) 720px, 700px"
+                className="hidden h-full w-full object-contain object-center dark:block"
               />
 
               {/* Subtle bottom & side atmospheric fade matching active theme */}
@@ -174,7 +184,17 @@ export function FloatingPortrait() {
                 quality={95}
                 priority
                 sizes="(max-width: 639px) 430px, 490px"
-                className="h-full w-full object-contain object-center"
+                className="block h-full w-full object-contain object-center dark:hidden"
+              />
+              <Image
+                src={SITE_CONFIG.images.mobileDark.src}
+                alt={SITE_CONFIG.images.mobileDark.alt}
+                width={SITE_CONFIG.images.mobileDark.width}
+                height={SITE_CONFIG.images.mobileDark.height}
+                quality={95}
+                priority
+                sizes="(max-width: 639px) 430px, 490px"
+                className="hidden h-full w-full object-contain object-center dark:block"
               />
 
               {/* Subtle bottom fade matching active theme */}

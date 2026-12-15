@@ -4,7 +4,6 @@ import {
   useEffect,
   useState,
   type ComponentPropsWithoutRef,
-  type MouseEvent as ReactMouseEvent,
 } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -17,10 +16,7 @@ import {
 } from "motion/react"
 import { Download, Moon, Sun } from "lucide-react"
 import { SITE_CONFIG } from "@/config/site"
-import {
-  HOME_SECTION_ORDER,
-  trySmoothScrollOnHome,
-} from "@/lib/home-navigation"
+import { HOME_SECTION_ORDER } from "@/lib/home-navigation"
 import PillNav, { type PillNavItem } from "./PillNav"
 import { useTheme } from "./ThemeProvider"
 
@@ -50,6 +46,7 @@ function PortfolioNavLink({ href = "/", ...props }: PortfolioNavLinkProps) {
   return (
     <Link
       href={href}
+      scroll
       prefetch={isHashPlaceholder ? false : undefined}
       {...props}
     />
@@ -116,20 +113,13 @@ export function Navbar() {
     }
   }, [pathname])
 
-  const handleNavItemClick = (
-    item: PillNavItem,
-    _index: number,
-    event: ReactMouseEvent<HTMLElement>
-  ) => {
-    if (
-      trySmoothScrollOnHome(
-        pathname,
-        item.href,
-        Boolean(shouldReduceMotion),
-        event
-      )
-    ) {
-      if (item.href) setHomeActiveHref(item.href)
+  const handleNavItemClick = (item: PillNavItem) => {
+    if (pathname === "/" && item.href === "/") {
+      window.scrollTo({
+        top: 0,
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+      })
+      setHomeActiveHref("/")
     }
   }
 
@@ -159,7 +149,18 @@ export function Navbar() {
         <Link
           href="/"
           onClick={(event) => {
-            if (trySmoothScrollOnHome(pathname, "/", Boolean(shouldReduceMotion), event)) {
+            if (
+              pathname === "/" &&
+              !event.metaKey &&
+              !event.ctrlKey &&
+              !event.shiftKey &&
+              !event.altKey
+            ) {
+              event.preventDefault()
+              window.scrollTo({
+                top: 0,
+                behavior: shouldReduceMotion ? "auto" : "smooth",
+              })
               setHomeActiveHref("/")
             }
           }}

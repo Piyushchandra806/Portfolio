@@ -104,5 +104,17 @@ export const SITE_CONFIG = {
       height: 1152,
       alt: "Black and white portrait of Piyush Chandra speaking at a podium",
     },
+    desktopDark: {
+      src: "/images/portrait-desktop-dark.jpg",
+      width: 1024,
+      height: 683,
+      alt: "Black and white portrait of Piyush Chandra speaking at a podium",
+    },
+    mobileDark: {
+      src: "/images/portrait-mobile-dark.jpg",
+      width: 768,
+      height: 1024,
+      alt: "Black and white portrait of Piyush Chandra speaking at a podium",
+    },
   },
 } as const
